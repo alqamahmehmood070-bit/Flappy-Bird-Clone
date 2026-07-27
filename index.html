@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flappy Rush - Store Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ACTION SPLASH SCREEN -->
+    <div id="splashScreen" class="action-splash">
+        <div class="comic-rays"></div>
+        <div class="particles">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="splash-content pro-content">
+            <div class="logo-wrapper">
+                <h1 class="mega-title"><span class="word-1">FLAPPY</span><span class="word-2">RUSH</span></h1>
+                <div class="punch-badge-container"><div class="punch-badge">STORE EDITION 🛒</div></div>
+            </div>
+            <div class="loading-wrap">
+                <div class="loading-track"><div class="loading-fill-action"></div><div class="glare"></div></div>
+                <p class="loading-status">LOADING ASSETS...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME CONTAINER -->
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="fpsCounter" class="hidden">FPS: 60</div>
+
+        <!-- MAIN MENU -->
+        <div id="mainMenu" class="ui-layer hidden">
+            <h1 class="menu-title">FLAPPY RUSH</h1>
+            <div class="total-coins-display">
+                <div class="coin-icon"></div> <span id="menuCoinDisplay">0</span>
+            </div>
+            
+            <div class="menu-btn-container">
+                <!-- Play & Store Buttons (Big) -->
+                <div class="cartoon-btn green-btn huge-btn pulse-anim" onclick="showDifficultyScreen()">PLAY GAME</div>
+                <div class="cartoon-btn blue-btn" onclick="openStore()">STORE 🛒</div>
+            </div>
+
+            <!-- Small Footer Buttons (Settings & Credits) -->
+            <div class="menu-footer">
+                <div class="cartoon-btn orange-btn small-footer-btn" onclick="openSettings()">⚙️ SETTINGS</div>
+                <div class="cartoon-btn purple-btn small-footer-btn" onclick="openCredits()">🏆 CREDITS</div>
+            </div>
+        </div>
+
+        <!-- STORE SCREEN -->
+        <div id="storeScreen" class="ui-layer hidden">
+            <div class="paper-panel store-panel">
+                <div class="store-header">
+                    <h2>MARKETPLACE</h2>
+                    <div class="mini-coin-display"><div class="coin-icon small-coin"></div><span id="storeCoinDisplay">0</span></div>
+                </div>
+                <div class="store-tabs">
+                    <div class="tab-btn active-tab" onclick="switchTab('birds')">BIRDS</div>
+                    <div class="tab-btn" onclick="switchTab('themes')">WORLDS</div>
+                </div>
+                <div id="storeGrid" class="store-grid-container"></div>
+                <div class="store-footer">
+                    <div class="cartoon-btn red-btn small-btn" onclick="closeStore()">CLOSE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS SCREEN -->
+        <div id="settingsScreen" class="ui-layer hidden">
+            <div class="paper-panel">
+                <h2>SETTINGS</h2>
+                <div class="settings-grid">
+                    <div class="setting-item"><span>SOUND FX</span><div class="toggle-btn" id="sfxToggle" onclick="toggleSetting('sfx')">ON</div></div>
+                    <div class="setting-item"><span>TIMER</span><div class="toggle-btn" id="timerToggle" onclick="toggleSetting('countdown')">ON</div></div>
+                </div>
+                <div class="cartoon-btn gray-btn small-btn" style="margin-top: 20px;" onclick="resetSaveData()">RESET DATA</div>
+                <div class="cartoon-btn red-btn" style="margin-top: 15px;" onclick="closeSettings()">BACK</div>
+            </div>
+        </div>
+
+        <!-- CREDITS SCREEN (CORRECTED NAME) -->
+        <div id="creditsScreen" class="ui-layer hidden">
+            <div class="paper-panel mini-panel">
+                <h3 style="color: #6a1b9a; margin-bottom: 10px;">CREDITS</h3>
+                
+                <div class="mini-credits-text">
+                    <p style="margin-bottom: 5px;"><strong>Game By:</strong> Alqamah</p>
+                    
+                    <!-- Samuelcust Credit Section -->
+                    <div style="border-top: 2px dashed #8d6e63; margin-top: 10px; padding-top: 10px;">
+                        <p style="font-weight: bold; color: #d84315; font-size: 0.9rem;">Sound Effect by:</p>
+                        <p style="font-size: 1rem;">[samuelcust]</p>
+                        
+                        <p style="font-size: 0.7rem; margin-top: 5px;">
+                            Licensed under the <br>
+                            <span style="background: #e8f5e9; padding: 2px 4px; border-radius: 4px; color: #2e7d32; font-weight: bold;">MIT License</span>
+                        </p>
+                        
+                        <p style="font-size: 0.7rem; margin-top: 5px;">
+                            Source: 
+                            <a href="https://github.com/samuelcust/flappy-bird-assets" target="_blank" style="color: #1565c0; font-weight: bold; text-decoration: none; border-bottom: 1px solid #1565c0;">
+                                GitHub Repository
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cartoon-btn red-btn small-btn" style="margin-top: 15px; font-size: 1rem; padding: 5px;" onclick="closeCredits()">CLOSE</div>
+            </div>
+        </div>
+
+        <!-- DIFFICULTY SCREEN -->
+        <div id="difficultyScreen" class="ui-layer hidden">
+            <h2 class="stroke-text">SELECT MODE</h2>
+            <div class="difficulty-container">
+                <div class="cartoon-btn green-btn" onclick="selectDifficulty('easy')">EASY</div>
+                <div class="cartoon-btn orange-btn" onclick="selectDifficulty('medium')">NORMAL</div>
+                <div class="cartoon-btn red-btn" onclick="selectDifficulty('hard')">HARDCORE</div>
+            </div>
+            <div class="cartoon-btn back-btn" style="margin-top: 15px;" onclick="backToMenu()">BACK</div>
+        </div>
+
+        <!-- COUNTDOWN & PAUSE -->
+        <div id="countdownScreen" class="ui-layer hidden"><h1 id="countdownText" class="stroke-text giant-text">3</h1></div>
+        
+        <div id="pauseScreen" class="ui-layer hidden">
+            <h2 class="stroke-text">PAUSED</h2>
+            <div class="difficulty-container">
+                <div class="cartoon-btn green-btn" onclick="resumeGame()">RESUME</div>
+                <div class="cartoon-btn orange-btn" onclick="restartGame()">RESTART</div>
+                <div class="cartoon-btn red-btn" onclick="returnToMenu()">EXIT</div>
+            </div>
+        </div>
+
+        <!-- GAME OVER SCREEN -->
+        <div id="gameOverScreen" class="ui-layer hidden">
+            <h2 class="game-over-text">GAME OVER</h2>
+            <div class="scoreboard-panel pop-in">
+                <div class="score-left">
+                    <div class="medal-label">MEDAL</div>
+                    <div id="medalContainer" class="medal-slot"></div>
+                </div>
+                <div class="score-right">
+                    <div class="score-row-item">
+                        <div class="score-label-small">SCORE</div>
+                        <div id="finalScoreDisplay" class="score-val">0</div>
+                    </div>
+                    <div class="score-row-item">
+                        <div class="score-label-small">BEST</div>
+                        <div id="bestScoreDisplay" class="score-val">0</div>
+                        <div id="newBestBadge" class="new-sticker hidden">NEW</div>
+                    </div>
+                </div>
+            </div>
+            <div class="coins-strip">
+                <div class="coin-icon" style="width:20px; height:20px; font-size:12px;"></div>
+                <span>EARNED: </span><span id="runCoinsDisplay">0</span>
+            </div>
+            <div class="btn-row" style="margin-top: 15px;">
+                <div class="cartoon-btn green-btn" onclick="restartGame()">PLAY ▷</div>
+                <div class="cartoon-btn red-btn" onclick="returnToMenu()">MENU 🏠</div>
+            </div>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div id="pauseBtn" onclick="pauseGame(event)">||</div>
+            <div class="hud-score"><span id="scoreDisplay">0</span></div>
+            <div class="hud-coins"><div class="coin-icon small-coin"></div> <span id="gameCoinDisplay">0</span></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
